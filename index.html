@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Prompt 生成器</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="logo">
+        <span class="logo-mark">⚡</span>
+        <div>
+          <h1>Prompt 生成器</h1>
+          <p class="logo-sub">用 Claude API 快速生成高品質 Prompt</p>
+        </div>
+      </div>
+      <button class="btn-api-toggle" id="apiToggle" title="設定 API Key">
+        <span id="apiStatusDot" class="status-dot"></span>
+        API 設定
+      </button>
+    </div>
+
+    <div class="api-panel" id="apiPanel">
+      <div class="api-panel-inner">
+        <label class="api-label" for="apiKeyInput">Claude API Key</label>
+        <div class="api-input-row">
+          <input
+            type="password"
+            id="apiKeyInput"
+            class="api-input"
+            placeholder="貼上你的 API Key：sk-ant-api03-..."
+            autocomplete="off"
+          />
+          <button class="btn-save-api" id="saveApiKey">儲存</button>
+        </div>
+        <p class="api-hint">Key 僅儲存在你自己的瀏覽器 localStorage，不會傳到任何第三方</p>
+      </div>
+    </div>
+  </header>
+
+  <main class="main">
+
+    <!-- 左欄：輸入區 + 範本庫 -->
+    <section class="panel panel-left">
+
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">輸入主題</h2>
+          <span class="shortcut-hint">Ctrl + Enter 快速生成</span>
+        </div>
+        <textarea
+          id="topicInput"
+          class="topic-textarea"
+          placeholder="輸入你想生成 Prompt 的主題或需求…&#10;&#10;例如：&#10;· 教小學生理解分數除法&#10;· 寫一篇介紹 AI 工具的 FB 貼文&#10;· 幫我整理會議記錄成摘要"
+          rows="6"
+        ></textarea>
+
+        <div class="style-info">
+          <span class="style-badge">✦ 預設風格</span>
+          <span class="style-desc">直接、口語、有邏輯、不廢話 — 像台灣有經驗的中年男老師在說話</span>
+        </div>
+
+        <button class="btn-generate" id="generateBtn">
+          <span class="btn-generate-icon">⚡</span>
+          生成 Prompt
+        </button>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">範本庫</h2>
+          <span class="template-hint">點選範本自動填入主題</span>
+        </div>
+        <div class="category-tabs" id="categoryTabs" role="tablist"></div>
+        <div class="templates-grid" id="templatesGrid"></div>
+      </div>
+
+    </section>
+
+    <!-- 右欄：輸出區 -->
+    <section class="panel panel-right">
+
+      <div class="card output-card">
+        <div class="card-header">
+          <h2 class="card-title">生成結果</h2>
+          <button class="btn-copy" id="copyBtn" disabled>
+            <span id="copyIcon">📋</span>
+            <span id="copyText">複製</span>
+          </button>
+        </div>
+
+        <div class="output-wrapper">
+          <div class="output-placeholder" id="outputPlaceholder">
+            <div class="placeholder-icon">💡</div>
+            <p class="placeholder-text">輸入主題或從範本庫選一個，<br>按下「生成 Prompt」就會出現在這裡</p>
+          </div>
+
+          <div class="output-loading" id="outputLoading">
+            <div class="spinner"></div>
+            <span>Claude 正在生成中，稍等一下…</span>
+          </div>
+
+          <pre class="output-text" id="outputText"></pre>
+        </div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <p>由 Claude API 驅動 · 個人使用工具 · API Key 不離開你的裝置</p>
+  </footer>
+
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

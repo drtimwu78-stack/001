@@ -1,0 +1,128 @@
+{
+  "categories": [
+    {
+      "id": "teaching",
+      "name": "教學類",
+      "icon": "📚",
+      "templates": [
+        {
+          "id": "quiz-generator",
+          "name": "自動出題",
+          "description": "針對特定主題設計選擇題或問答題",
+          "topic": "幫我針對「[主題]」設計 5 道選擇題，每題附上詳細解析"
+        },
+        {
+          "id": "concept-explain",
+          "name": "概念解釋",
+          "description": "把複雜概念用白話說清楚",
+          "topic": "用簡單易懂的方式解釋「[概念]」，適合完全沒基礎的初學者，舉生活中的實際例子"
+        },
+        {
+          "id": "course-design",
+          "name": "課程設計",
+          "description": "規劃有結構的完整課程大綱",
+          "topic": "幫我設計一套「[主題]」的入門課程，包含課程目標、單元大綱、每堂課重點與學習成效評估"
+        },
+        {
+          "id": "lesson-feedback",
+          "name": "學習回饋",
+          "description": "給學生作業或回答具體的改進建議",
+          "topic": "針對學生關於「[主題]」的回答給予具體的學習回饋，指出優點和需要改進的地方"
+        }
+      ]
+    },
+    {
+      "id": "writing",
+      "name": "文章寫作類",
+      "icon": "✍️",
+      "templates": [
+        {
+          "id": "blog-post",
+          "name": "部落格文章",
+          "description": "有架構的完整部落格文章",
+          "topic": "寫一篇關於「[主題]」的部落格文章，要有清楚的標題結構、實用的內容，以及能讓讀者行動的結尾"
+        },
+        {
+          "id": "fb-post",
+          "name": "FB 貼文",
+          "description": "引發互動的社群貼文",
+          "topic": "寫一則關於「[主題]」的 Facebook 貼文，要有共鳴感、容易引發討論，長度適中不要太長"
+        },
+        {
+          "id": "reflection",
+          "name": "讀書心得",
+          "description": "有觀點的讀書或課程心得",
+          "topic": "幫我寫一篇關於「[書名/課程]」的心得，要有個人觀點、具體收穫，以及對讀者的啟發"
+        },
+        {
+          "id": "newsletter",
+          "name": "電子報",
+          "description": "讓人想繼續訂閱的電子報文章",
+          "topic": "寫一篇關於「[主題]」的電子報文章，開頭要能抓住人，內容有料，結尾有行動呼籲"
+        }
+      ]
+    },
+    {
+      "id": "image",
+      "name": "圖片生成類",
+      "icon": "🎨",
+      "templates": [
+        {
+          "id": "midjourney-portrait",
+          "name": "MJ 人像",
+          "description": "高品質人像攝影的 Midjourney Prompt",
+          "topic": "幫我生成一個 Midjourney Prompt，主題是「[人物描述]」，要有電影質感的人像攝影風格，含燈光和構圖描述"
+        },
+        {
+          "id": "midjourney-scene",
+          "name": "MJ 場景",
+          "description": "壯觀場景或環境氛圍的 MJ Prompt",
+          "topic": "幫我生成一個 Midjourney Prompt，場景是「[場景描述]」，要有史詩電影感，包含光線、色調、構圖的細節"
+        },
+        {
+          "id": "ai-illustration",
+          "name": "AI 插圖",
+          "description": "適合社群或簡報用的插圖風格",
+          "topic": "幫我寫一個 AI 圖片生成 Prompt，主題是「[描述]」，扁平插圖風格，色彩鮮明，適合用在社群媒體"
+        },
+        {
+          "id": "product-photo",
+          "name": "產品攝影",
+          "description": "商業用途的產品展示圖 Prompt",
+          "topic": "幫我寫一個 AI 生成產品圖的 Prompt，產品是「[產品描述]」，商業攝影風格，乾淨背景，專業打光"
+        }
+      ]
+    },
+    {
+      "id": "tools",
+      "name": "日常工具類",
+      "icon": "🔧",
+      "templates": [
+        {
+          "id": "data-organize",
+          "name": "資料整理",
+          "description": "把雜亂資訊整理成有結構的格式",
+          "topic": "幫我把關於「[主題]」的資料整理成清楚的結構化格式，用表格或條列方式呈現，方便閱讀和使用"
+        },
+        {
+          "id": "translate",
+          "name": "翻譯潤稿",
+          "description": "翻譯並讓語句更自然道地",
+          "topic": "把「[語言]」的內容翻譯成自然流暢的繁體中文，不要太文謅謅，要像台灣人平常說話的感覺"
+        },
+        {
+          "id": "summarize",
+          "name": "摘要重點",
+          "description": "長文快速提煉出核心重點",
+          "topic": "幫我摘要以下關於「[主題]」的內容，抓出 5 個最重要的重點，每個重點用一句話說清楚"
+        },
+        {
+          "id": "email-reply",
+          "name": "Email 回覆",
+          "description": "專業不失溫度的商業郵件",
+          "topic": "幫我回覆一封關於「[主題/情境]」的商業 Email，語氣專業有禮但不過度客套，直接切入重點"
+        }
+      ]
+    }
+  ]
+}
