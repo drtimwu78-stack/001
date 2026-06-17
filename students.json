@@ -1,0 +1,38 @@
+{
+  "_comment": "學生 ↔ Google Drive 資料夾對應。folder_id 從共用硬碟查得；homework 為空時，助理會在首次輸出時建立子資料夾並回填。",
+  "drive": {
+    "shared_root_id": "0AIpJcDHgK0G-Uk9PVA"
+  },
+  "students": [
+    {
+      "id": "niuwang",
+      "name": "牛王",
+      "error_bank_folder_id": "1q9cXUI93-A2P6JiyH1toiF5FE6ddt1w3",
+      "error_bank_folder_name": "牛王錯題庫",
+      "homework_folder_id": "",
+      "homework_folder_name": "牛王錯題庫/homework",
+      "default_grade": "國小四下",
+      "default_subject": "數學"
+    },
+    {
+      "id": "zewang",
+      "name": "澤王",
+      "error_bank_folder_id": "1tXkiCsx2eJXi1aXxvXjnTO1kR6Of_zLy",
+      "error_bank_folder_name": "澤王錯題庫",
+      "homework_folder_id": "",
+      "homework_folder_name": "澤王錯題庫/homework",
+      "default_grade": "國小四下",
+      "default_subject": "自然"
+    },
+    {
+      "id": "jimmy",
+      "name": "JIMMY",
+      "error_bank_folder_id": "1s9c7wMUC_Qhx-S_Y7-tHnk1O4P8gIyAC",
+      "error_bank_folder_name": "JIMMY/錯題庫",
+      "homework_folder_id": "1k-bbYLQDqYCoQ7cvnZ1mEJkFGb3wfKpA",
+      "homework_folder_name": "JIMMY/homework",
+      "default_grade": "高一",
+      "default_subject": "數學"
+    }
+  ]
+}

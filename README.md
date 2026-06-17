@@ -1,14 +1,28 @@
-# Prompt 生成器
+# 錯題庫工作台
 
-用 Claude API 快速生成高品質、繁體中文的 AI Prompt。預設寫作風格：直接、口語、有邏輯、不廢話——像台灣有經驗的中年男老師在說話。
+一個「清新冷冽、有質感」風格（冰川藍綠 × 米白紙感）的錯題庫控制台，與 Google Drive 上各學生的
+錯題庫 / homework 資料夾打通。用 Claude API 產出錯題練習卷，並把實際的 Drive 讀寫交給助理執行。
 
 ## 功能
 
-- 輸入主題 → 自動生成優化過的 Prompt
-- 範本庫：教學類、文章寫作類、圖片生成類、日常工具類
-- 一鍵複製輸出結果
-- RWD，手機也能用
-- API Key 僅存在瀏覽器本地，不會上傳
+- **錯題輸出**：選學生、設年級/科目/章節與難度分佈（易/中/難），依 `error-rules.json` 產出
+  題目卷 + 解答卷；可一鍵複製「交付指令」讓助理寫進該生的 homework 資料夾。
+- **批次出題**：多章節一次設定，即時預覽資料夾命名（`{年級}_{科目}_{章節}_{X易Y中Z難}`）
+  與難度碼（`E·M·H`），產出批次指令清單。
+- **Prompt 生成**：保留原本的範本庫與 Prompt 生成器。
+- API Key 僅存在瀏覽器本地，不會上傳；RWD，手機也能用。
+
+## 設定檔
+
+- `students.json` — 學生 ↔ Drive 資料夾對應（錯題庫、homework 的 folder_id）。
+- `error-rules.json` — 輸出的風格與規則（檔名、難度碼、資料夾命名、題目/解答格式）。
+- `AGENT.md` — 助理執行手冊：存圖、錯題輸出、批次出題的完整流程。
+
+## 架構說明
+
+網頁端負責設定、規則編輯、預覽與產生指令。Google Drive 的實際讀寫（把圖片存進錯題庫、把
+題目/解答寫進 homework、批次出題）由助理（Claude）透過 Drive 連線執行，規範來自上述設定檔。
+詳見 `AGENT.md`。
 
 ## 部署到 Netlify
 
@@ -51,10 +65,13 @@ netlify dev
 
 ```
 .
-├── index.html                    # 主頁面
-├── styles.css                    # 樣式（RWD）
+├── index.html                    # 主頁面（錯題輸出 / 批次出題 / Prompt 生成）
+├── styles.css                    # 樣式（清新冷冽質感 + RWD）
 ├── app.js                        # 前端邏輯
-├── templates.json                # 範本庫資料
+├── students.json                 # 學生 ↔ Drive 資料夾對應
+├── error-rules.json              # 錯題輸出的風格與規則
+├── templates.json                # Prompt 範本庫資料
+├── AGENT.md                      # 助理執行手冊
 ├── netlify.toml                  # Netlify 設定
 └── netlify/
     └── functions/

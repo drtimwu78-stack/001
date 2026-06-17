@@ -1,0 +1,57 @@
+{
+  "_comment": "錯題輸出的風格與規則。沿用 Drive 上既有慣例（審題檔名、難度碼、資料夾命名）。可自由編輯，助理與網頁皆讀此檔。",
+
+  "difficulty": {
+    "levels": [
+      { "key": "E", "label": "易", "name": "基礎" },
+      { "key": "M", "label": "中", "name": "進階" },
+      { "key": "H", "label": "難", "name": "挑戰" }
+    ],
+    "code_pattern": "E{E}M{M}H{H}",
+    "default_mix": { "E": 0, "M": 20, "H": 10 }
+  },
+
+  "sources": [
+    { "key": "題庫", "label": "平台題庫" },
+    { "key": "會考", "label": "教育會考" },
+    { "key": "基測", "label": "歷屆基測" },
+    { "key": "段考", "label": "各校段考" }
+  ],
+  "default_sources": ["題庫"],
+
+  "naming": {
+    "output_doc": "審題_{student}_{date}_{kind}",
+    "kinds": { "questions": "題目", "answers": "解答" },
+    "date_format": "YYYYMMDD",
+    "batch_folder": "{grade}_{subject}_{chapter}_{E}易{M}中{H}難"
+  },
+
+  "output_format": {
+    "questions_doc": {
+      "title": "{grade} {subject} {chapter}｜錯題練習卷",
+      "item": "{n}. {stem}",
+      "choices_inline": true,
+      "show_answer": false,
+      "sections_by_type": true
+    },
+    "answers_doc": {
+      "title": "{grade} {subject} {chapter}｜錯題練習卷（解答）",
+      "item": "{n}. {stem}",
+      "answer_label": "《答案》",
+      "explanation_label": "詳解：",
+      "show_answer": true
+    }
+  },
+
+  "style": {
+    "tone": "簡潔、直接、有邏輯，像有經驗的老師講重點，不堆廢話",
+    "language": "繁體中文（台灣用語）",
+    "math_notation": "純文字數學，分數寫成 a/b，次方寫成 x^2，避免特殊符號排版失真",
+    "principles": [
+      "題目與原始錯題同主題、同難度層級，但換數字／換情境，不照抄",
+      "每題標清楚題型（計算／應用／是非／選擇／填空）",
+      "解答務必附詳解步驟，不只給答案",
+      "難度比例嚴格依設定的 E/M/H 數量分配"
+    ]
+  }
+}
