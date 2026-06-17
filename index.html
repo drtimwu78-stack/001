@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Prompt 生成器</title>
+  <title>錯題庫工作台</title>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -11,10 +11,10 @@
   <header class="site-header">
     <div class="header-inner">
       <div class="logo">
-        <span class="logo-mark">⚡</span>
+        <span class="logo-mark" aria-hidden="true"></span>
         <div>
-          <h1>Prompt 生成器</h1>
-          <p class="logo-sub">用 Claude API 快速生成高品質 Prompt</p>
+          <h1>錯題庫工作台</h1>
+          <p class="logo-sub">錯題輸出 · 批次出題 · 與 Google Drive 打通</p>
         </div>
       </div>
       <button class="btn-api-toggle" id="apiToggle" title="設定 API Key">
@@ -41,12 +41,111 @@
     </div>
   </header>
 
+  <!-- 學生 / 錯題庫對應列 -->
+  <div class="context-bar">
+    <div class="context-inner">
+      <div class="ctx-field">
+        <label class="ctx-label" for="studentSelect">學生</label>
+        <select id="studentSelect" class="ctx-select"></select>
+      </div>
+      <div class="ctx-drive" id="ctxDrive">
+        <span class="ctx-chip" id="chipBank" title="錯題庫資料夾">錯題庫 —</span>
+        <span class="ctx-chip" id="chipHomework" title="homework 資料夾">homework —</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 模式切換 -->
+  <nav class="mode-nav" id="modeNav" role="tablist">
+    <button class="mode-btn active" data-mode="error" role="tab" aria-selected="true">錯題輸出</button>
+    <button class="mode-btn" data-mode="batch" role="tab" aria-selected="false">批次出題</button>
+    <button class="mode-btn" data-mode="prompt" role="tab" aria-selected="false">Prompt 生成</button>
+  </nav>
+
   <main class="main">
 
-    <!-- 左欄：輸入區 + 範本庫 -->
+    <!-- ============ 左欄：輸入 ============ -->
     <section class="panel panel-left">
 
-      <div class="card">
+      <!-- 錯題輸出 -->
+      <div class="card mode-panel" data-mode="error">
+        <div class="card-header">
+          <h2 class="card-title">錯題輸出設定</h2>
+          <span class="shortcut-hint">套用 error-rules.json</span>
+        </div>
+
+        <div class="field-grid">
+          <div class="field">
+            <label class="field-label" for="errGrade">年級</label>
+            <input type="text" id="errGrade" class="field-input" placeholder="例：國小四下">
+          </div>
+          <div class="field">
+            <label class="field-label" for="errSubject">科目</label>
+            <input type="text" id="errSubject" class="field-input" placeholder="例：自然">
+          </div>
+          <div class="field field-wide">
+            <label class="field-label" for="errChapter">章節 / 範圍</label>
+            <input type="text" id="errChapter" class="field-input" placeholder="例：第3章 第4章">
+          </div>
+        </div>
+
+        <label class="field-label">難度分佈</label>
+        <div class="diff-row" id="errDiff"></div>
+
+        <label class="field-label">出處</label>
+        <div class="source-row" id="errSources"></div>
+
+        <label class="field-label" for="errText">原始錯題（可貼文字；圖片直接交給助理存錯題庫）</label>
+        <textarea id="errText" class="topic-textarea" rows="6"
+          placeholder="把學生答錯的題目貼在這裡，一題一段。&#10;圖片不用貼——丟給助理，我會存進該生的錯題庫資料夾。"></textarea>
+
+        <div class="naming-preview" id="errNaming"></div>
+
+        <button class="btn-generate" id="errGenBtn">
+          <span class="btn-dot"></span> 產生題目卷 + 解答卷
+        </button>
+        <button class="btn-ghost" id="errSpecBtn">複製交付指令（給助理寫進 homework）</button>
+      </div>
+
+      <!-- 批次出題 -->
+      <div class="card mode-panel" data-mode="batch" hidden>
+        <div class="card-header">
+          <h2 class="card-title">批次出題設定</h2>
+          <span class="shortcut-hint">難度碼 E·M·H</span>
+        </div>
+
+        <div class="field-grid">
+          <div class="field">
+            <label class="field-label" for="batchGrade">年級</label>
+            <input type="text" id="batchGrade" class="field-input" placeholder="例：國二下">
+          </div>
+          <div class="field">
+            <label class="field-label" for="batchSubject">科目</label>
+            <input type="text" id="batchSubject" class="field-input" placeholder="例：自然">
+          </div>
+          <div class="field field-wide">
+            <label class="field-label" for="batchChapters">章節（一行一個，可多個批次）</label>
+            <textarea id="batchChapters" class="field-input field-textarea" rows="3"
+              placeholder="第1章&#10;第2章&#10;第3章"></textarea>
+          </div>
+        </div>
+
+        <label class="field-label">難度分佈（每個章節共用）</label>
+        <div class="diff-row" id="batchDiff"></div>
+
+        <label class="field-label">出處</label>
+        <div class="source-row" id="batchSources"></div>
+
+        <div class="naming-preview" id="batchNaming"></div>
+
+        <button class="btn-generate" id="batchGenBtn">
+          <span class="btn-dot"></span> 產生批次清單 + 草擬題目
+        </button>
+        <button class="btn-ghost" id="batchSpecBtn">複製批次指令</button>
+      </div>
+
+      <!-- Prompt 生成 -->
+      <div class="card mode-panel" data-mode="prompt" hidden>
         <div class="card-header">
           <h2 class="card-title">輸入主題</h2>
           <span class="shortcut-hint">Ctrl + Enter 快速生成</span>
@@ -54,23 +153,18 @@
         <textarea
           id="topicInput"
           class="topic-textarea"
-          placeholder="輸入你想生成 Prompt 的主題或需求…&#10;&#10;例如：&#10;· 教小學生理解分數除法&#10;· 寫一篇介紹 AI 工具的 FB 貼文&#10;· 幫我整理會議記錄成摘要"
+          placeholder="輸入你想生成 Prompt 的主題或需求…&#10;&#10;例如：&#10;· 教小學生理解分數除法&#10;· 寫一篇介紹 AI 工具的 FB 貼文"
           rows="6"
         ></textarea>
-
         <div class="style-info">
           <span class="style-badge">✦ 預設風格</span>
           <span class="style-desc">直接、口語、有邏輯、不廢話 — 像台灣有經驗的中年男老師在說話</span>
         </div>
-
         <button class="btn-generate" id="generateBtn">
-          <span class="btn-generate-icon">⚡</span>
-          生成 Prompt
+          <span class="btn-dot"></span> 生成 Prompt
         </button>
-      </div>
 
-      <div class="card">
-        <div class="card-header">
+        <div class="card-header" style="margin-top:26px">
           <h2 class="card-title">範本庫</h2>
           <span class="template-hint">點選範本自動填入主題</span>
         </div>
@@ -80,22 +174,21 @@
 
     </section>
 
-    <!-- 右欄：輸出區 -->
+    <!-- ============ 右欄：輸出 ============ -->
     <section class="panel panel-right">
-
       <div class="card output-card">
         <div class="card-header">
-          <h2 class="card-title">生成結果</h2>
+          <h2 class="card-title">輸出結果</h2>
           <button class="btn-copy" id="copyBtn" disabled>
-            <span id="copyIcon">📋</span>
+            <span id="copyIcon">⧉</span>
             <span id="copyText">複製</span>
           </button>
         </div>
 
         <div class="output-wrapper">
           <div class="output-placeholder" id="outputPlaceholder">
-            <div class="placeholder-icon">💡</div>
-            <p class="placeholder-text">輸入主題或從範本庫選一個，<br>按下「生成 Prompt」就會出現在這裡</p>
+            <div class="placeholder-icon" aria-hidden="true"></div>
+            <p class="placeholder-text">設定好左邊的條件，按下生成，<br>結果會出現在這裡。</p>
           </div>
 
           <div class="output-loading" id="outputLoading">
@@ -106,13 +199,12 @@
           <pre class="output-text" id="outputText"></pre>
         </div>
       </div>
-
     </section>
 
   </main>
 
   <footer class="site-footer">
-    <p>由 Claude API 驅動 · 個人使用工具 · API Key 不離開你的裝置</p>
+    <p>由 Claude API 驅動 · 錯題庫工作台 · 設定與規則存在 students.json / error-rules.json</p>
   </footer>
 
   <div class="toast-container" id="toastContainer"></div>
